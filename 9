@@ -1,0 +1,196 @@
+```cpp
+#include <iostream>
+#include <string.h>
+using namespace std;
+
+char st[50];
+int top = -1;
+
+int vals[50];
+int vtop = -1;
+
+// Character stack push
+void push(char c) {
+    st[++top] = c;
+}
+
+// Character stack pop
+char pop() {
+    return st[top--];
+}
+
+// Value stack push
+void vpush(int x) {
+    vals[++vtop] = x;
+}
+
+// Value stack pop
+int vpop() {
+    return vals[vtop--];
+}
+
+// Operator precedence
+int prec(char c) {
+    if (c == '*' || c == '/')
+        return 2;
+
+    if (c == '+' || c == '-')
+        return 1;
+
+    return 0;
+}
+
+// Reverse string and swap brackets
+void revStr(char in[], char out[]) {
+    int n = strlen(in);
+
+    for (int i = 0; i < n; i++) {
+        char c = in[n - 1 - i];
+
+        if (c == '(')
+            c = ')';
+        else if (c == ')')
+            c = '(';
+
+        out[i] = c;
+    }
+
+    out[n] = '\0';
+}
+
+// Convert infix to postfix
+// type 0 = postfix, type 1 = used for prefix
+void toPostfix(char in[], char out[], int type) {
+    top = -1;
+    int j = 0;
+
+    for (int i = 0; in[i] != '\0'; i++) {
+        char c = in[i];
+
+        if ((c >= 'a' && c <= 'z') ||
+            (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9')) {
+
+            out[j++] = c;
+        }
+
+        else if (c == '(') {
+            push(c);
+        }
+
+        else if (c == ')') {
+            while (st[top] != '(')
+                out[j++] = pop();
+
+            pop();
+        }
+
+        else {
+            while (top != -1 &&
+                  ((type == 0 && prec(st[top]) >= prec(c)) ||
+                   (type == 1 && prec(st[top]) > prec(c)))) {
+
+                out[j++] = pop();
+            }
+
+            push(c);
+        }
+    }
+
+    while (top != -1)
+        out[j++] = pop();
+
+    out[j] = '\0';
+}
+
+// Perform arithmetic calculation
+int calc(int a, int b, char op) {
+    if (op == '+')
+        return a + b;
+
+    if (op == '-')
+        return a - b;
+
+    if (op == '*')
+        return a * b;
+
+    return a / b;
+}
+
+// Evaluate postfix expression
+int evalPostfix(char p[]) {
+    vtop = -1;
+
+    for (int i = 0; p[i] != '\0'; i++) {
+        char c = p[i];
+
+        if (c >= '0' && c <= '9') {
+            vpush(c - '0');
+        }
+
+        else {
+            int b = vpop();
+            int a = vpop();
+
+            vpush(calc(a, b, c));
+        }
+    }
+
+    return vpop();
+}
+
+// Evaluate prefix expression
+int evalPrefix(char p[]) {
+    vtop = -1;
+
+    for (int i = strlen(p) - 1; i >= 0; i--) {
+        char c = p[i];
+
+        if (c >= '0' && c <= '9') {
+            vpush(c - '0');
+        }
+
+        else {
+            int a = vpop();
+            int b = vpop();
+
+            vpush(calc(a, b, c));
+        }
+    }
+
+    return vpop();
+}
+
+// Main function
+int main() {
+    char infix[50], rev[50], temp[50];
+    char prefix[50], postfix[50];
+
+    cout << "Enter infix expression (single digit numbers, no spaces): ";
+    cin >> infix;
+
+    // Convert infix to postfix
+    toPostfix(infix, postfix, 0);
+
+    // Convert infix to prefix
+    revStr(infix, rev);
+    toPostfix(rev, temp, 1);
+    revStr(temp, prefix);
+
+    // Display expressions
+    cout << "\nInfix: " << infix << endl;
+
+    cout << "Postfix: " << postfix << endl;
+
+    cout << "Prefix: " << prefix << endl;
+
+    // Evaluate expressions
+    cout << "\nValue of postfix expression = "
+         << evalPostfix(postfix) << endl;
+
+    cout << "Value of prefix expression = "
+         << evalPrefix(prefix) << endl;
+
+    return 0;
+}
+```
