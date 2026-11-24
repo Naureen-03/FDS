@@ -1,0 +1,140 @@
+```cpp
+#include <iostream>
+#include <string>
+
+struct Node {
+    std::string state;
+    Node* next;
+
+    Node(const std::string& text) : state(text), next(nullptr) {}
+};
+
+class LinkedListStack {
+private:
+    Node* topNode;
+
+public:
+    LinkedListStack() : topNode(nullptr) {}
+
+    ~LinkedListStack() {
+        clear();
+    }
+
+    void push(const std::string& state) {
+        Node* newNode = new Node(state);
+        newNode->next = topNode;
+        topNode = newNode;
+    }
+
+    bool pop(std::string& outState) {
+        if (isEmpty()) {
+            return false;
+        }
+
+        Node* temp = topNode;
+        outState = temp->state;
+        topNode = topNode->next;
+        delete temp;
+
+        return true;
+    }
+
+    bool peek(std::string& outState) const {
+        if (isEmpty()) {
+            return false;
+        }
+
+        outState = topNode->state;
+        return true;
+    }
+
+    bool isEmpty() const {
+        return topNode == nullptr;
+    }
+
+    void clear() {
+        std::string dummy;
+
+        while (!isEmpty()) {
+            pop(dummy);
+        }
+    }
+};
+
+class TextEditor {
+private:
+    std::string currentText;
+    LinkedListStack undoStack;
+    LinkedListStack redoStack;
+
+public:
+    TextEditor() : currentText("") {}
+
+    void write(const std::string& newText) {
+        undoStack.push(currentText);
+        currentText = newText;
+        redoStack.clear();
+
+        std::cout << "Current Document: \"" 
+                  << currentText << "\"\n";
+    }
+
+    void undo() {
+        if (undoStack.isEmpty()) {
+            std::cout << "Ignored: Nothing to undo.\n";
+            return;
+        }
+
+        redoStack.push(currentText);
+        undoStack.pop(currentText);
+
+        std::cout << "Current Document: \""
+                  << currentText << "\"\n";
+    }
+
+    void redo() {
+        if (redoStack.isEmpty()) {
+            std::cout << "Ignored: Nothing to redo.\n";
+            return;
+        }
+
+        undoStack.push(currentText);
+        redoStack.pop(currentText);
+
+        std::cout << "Current Document: \""
+                  << currentText << "\"\n";
+    }
+
+    void display() const {
+        std::cout << "Document View: "
+                  << currentText << "\n\n";
+    }
+};
+
+int main() {
+    TextEditor editor;
+
+    editor.write("Hello");
+    editor.write("Hello World");
+
+    editor.display();
+
+    editor.undo();
+    editor.display();
+
+    editor.redo();
+    editor.display();
+
+    editor.undo();
+    editor.undo();
+
+    editor.display();
+
+    editor.write("Hello fresh start");
+
+    editor.redo();
+    editor.display();
+
+    return 0;
+}
+```
