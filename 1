@@ -1,0 +1,121 @@
+
+#include <iostream>
+using namespace std;
+
+int fibonacci(int n)
+{
+    if(n == 0)
+        return 0;
+
+    if(n == 1)
+        return 1;
+
+    return fibonacci(n-1) + fibonacci(n-2);
+}
+
+int main()
+{
+    int n;
+
+    cout << "Enter the number of terms: ";
+    cin >> n;
+
+    cout << "Fibonacci series: ";
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << fibonacci(i) << " ";
+    }
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+int factor(int n)
+{
+    if(n <= 1)
+        return 1;
+
+    return n * factor(n-1);
+}
+
+int main()
+{
+    int num;
+
+    cout << "Enter a number: ";
+    cin >> num;
+
+    if(num < 0)
+        cout << "Factorial is not defined for negative number";
+    else
+        cout << "Factorial of " << num << " is " << factor(num);
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+int factorial(int n)
+{
+    int fact = 1;
+
+    for(int i = 1; i <= n; i++)
+    {
+        fact = fact * i;
+    }
+
+    return fact;
+}
+
+int main()
+{
+    int num;
+
+    cout << "Enter a number: ";
+    cin >> num;
+
+    if(num < 0)
+    {
+        cout << "Factorial is not defined for negative number";
+    }
+    else
+    {
+        cout << "Factorial of " << num
+             << " is " << factorial(num);
+    }
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+
+    int first = 0, second = 1, next;
+
+    cout << "Enter the number of terms: ";
+    cin >> n;
+
+    cout << "Fibonacci series: ";
+
+    for(int i = 0; i < n; i++)
+    {
+        cout << first << " ";
+
+        next = first + second;
+
+        first = second;
+
+        second = next;
+    }
+
+    return 0;
+}
+
