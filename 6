@@ -1,0 +1,133 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Task {
+    int taskId;
+    string taskName;
+    int duration;
+};
+
+class TaskQueue {
+private:
+    int front, rear, size, capacity;
+    Task* arr;
+
+public:
+
+    // Constructor
+    TaskQueue(int cap) {
+        capacity = cap;
+        front = size = 0;
+        rear = capacity - 1;
+        arr = new Task[capacity];
+    }
+
+    // Destructor
+    ~TaskQueue() {
+        delete[] arr;
+    }
+
+    // Check if queue is full
+    bool isFull() {
+        return (size == capacity);
+    }
+
+    // Check if queue is empty
+    bool isEmpty() {
+        return (size == 0);
+    }
+
+    // Insert task into queue
+    void enqueue(Task task) {
+        if (isFull()) {
+            cout << "Queue Overflow! Cannot add Task ID: "
+                 << task.taskId << endl;
+            return;
+        }
+
+        rear = (rear + 1) % capacity;
+        arr[rear] = task;
+        size++;
+
+        cout << "Enqueued Task [" << task.taskId
+             << ": " << task.taskName << "]\n";
+    }
+
+    // Remove task from queue
+    Task dequeue() {
+        if (isEmpty()) {
+            cout << "Queue Underflow! No tasks to process.\n";
+            return {-1, "None", 0};
+        }
+
+        Task item = arr[front];
+
+        front = (front + 1) % capacity;
+        size--;
+
+        return item;
+    }
+
+    // Display all tasks
+    void displayQueue() {
+        if (isEmpty()) {
+            cout << "The Task Queue is empty.\n";
+            return;
+        }
+
+        cout << "\nCurrent Tasks in Queue (FIFO Order):\n";
+
+        for (int i = 0; i < size; i++) {
+            int idx = (front + i) % capacity;
+
+            cout << " -> [" << arr[idx].taskId << "] "
+                 << arr[idx].taskName
+                 << " (Duration: " << arr[idx].duration << "m)\n";
+        }
+
+        cout << endl;
+    }
+};
+
+int main() {
+
+    TaskQueue scheduler(5);
+
+    // Adding tasks
+    scheduler.enqueue({101, "Print_Report.pdf", 5});
+    scheduler.enqueue({102, "Compile_Engine.cpp", 12});
+    scheduler.enqueue({103, "Render_Scene.mp4", 25});
+    scheduler.enqueue({104, "Download_Update.bin", 3});
+
+    // Display queue
+    scheduler.displayQueue();
+
+    cout << "--- Processing Tasks ---\n";
+
+    // Processing first task
+    Task t1 = scheduler.dequeue();
+
+    cout << "Completed: Task " << t1.taskId
+         << " (" << t1.taskName << ")\n";
+
+    // Processing second task
+    Task t2 = scheduler.dequeue();
+
+    cout << "Completed: Task " << t2.taskId
+         << " (" << t2.taskName << ")\n";
+
+    // Display remaining tasks
+    scheduler.displayQueue();
+
+    // Adding new tasks
+    scheduler.enqueue({105, "Backup_Database.sql", 15});
+    scheduler.enqueue({106, "Generate_Invoice.xlsx", 8});
+
+    // Display final queue
+    scheduler.displayQueue();
+
+    return 0;
+}
+```
