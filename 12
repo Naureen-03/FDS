@@ -1,0 +1,172 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Structure of a node
+struct Node
+{
+    string photo;
+    Node* next;
+    Node* prev;
+};
+
+// Photo Gallery Class
+class PhotoGallery
+{
+    Node* head;
+    Node* current;
+
+public:
+
+    // Constructor
+    PhotoGallery()
+    {
+        head = NULL;
+        current = NULL;
+    }
+
+    // Add a new photo
+    void addPhoto(string name)
+    {
+        Node* newNode = new Node();
+
+        newNode->photo = name;
+
+        if (head == NULL)
+        {
+            head = newNode;
+            newNode->next = newNode;
+            newNode->prev = newNode;
+            current = head;
+        }
+        else
+        {
+            Node* last = head->prev;
+
+            newNode->next = head;
+            newNode->prev = last;
+
+            last->next = newNode;
+            head->prev = newNode;
+        }
+
+        cout << "Photo added successfully!\n";
+    }
+
+    // Display current photo
+    void showCurrent()
+    {
+        if (current == NULL)
+        {
+            cout << "Gallery is empty!\n";
+        }
+        else
+        {
+            cout << "Current Photo: "
+                 << current->photo << endl;
+        }
+    }
+
+    // Move to next photo
+    void nextPhoto()
+    {
+        if (current == NULL)
+        {
+            cout << "Gallery is empty!\n";
+        }
+        else
+        {
+            current = current->next;
+            showCurrent();
+        }
+    }
+
+    // Move to previous photo
+    void previousPhoto()
+    {
+        if (current == NULL)
+        {
+            cout << "Gallery is empty!\n";
+        }
+        else
+        {
+            current = current->prev;
+            showCurrent();
+        }
+    }
+
+    // Display all photos
+    void displayAll()
+    {
+        if (head == NULL)
+        {
+            cout << "Gallery is empty!\n";
+            return;
+        }
+
+        Node* temp = head;
+
+        cout << "\nPhotos in Gallery:\n";
+
+        do
+        {
+            cout << temp->photo << endl;
+            temp = temp->next;
+
+        } while (temp != head);
+    }
+};
+
+// Main Function
+int main()
+{
+    PhotoGallery gallery;
+    int choice;
+    string name;
+
+    do
+    {
+        cout << "\n--- PHOTO GALLERY ---\n";
+        cout << "1. Add Photo\n";
+        cout << "2. Next Photo\n";
+        cout << "3. Previous Photo\n";
+        cout << "4. Display All Photos\n";
+        cout << "5. Exit\n";
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                cout << "Enter photo name: ";
+                cin.ignore();
+                getline(cin, name);
+                gallery.addPhoto(name);
+                break;
+
+            case 2:
+                gallery.nextPhoto();
+                break;
+
+            case 3:
+                gallery.previousPhoto();
+                break;
+
+            case 4:
+                gallery.displayAll();
+                break;
+
+            case 5:
+                cout << "Exiting Photo Gallery...\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
