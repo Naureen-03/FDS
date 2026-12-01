@@ -12,7 +12,7 @@ struct Student
 
 const int N = 15;
 
-// Display student records
+
 void display(Student s[], int n)
 {
     cout << "\nRoll No\tName\t\tSGPA\n";
@@ -25,7 +25,6 @@ void display(Student s[], int n)
     }
 }
 
-// 1. Bubble Sort by Roll Number
 void bubbleSort(Student s[], int n)
 {
     for (int i = 0; i < n - 1; i++)
@@ -40,7 +39,7 @@ void bubbleSort(Student s[], int n)
     }
 }
 
-// 2. Insertion Sort by Name
+
 void insertionSort(Student s[], int n)
 {
     for (int i = 1; i < n; i++)
@@ -58,7 +57,7 @@ void insertionSort(Student s[], int n)
     }
 }
 
-// 3. Quick Sort by SGPA (Descending)
+
 int partition(Student s[], int low, int high)
 {
     float pivot = s[high].sgpa;
@@ -89,7 +88,7 @@ void quickSort(Student s[], int low, int high)
     }
 }
 
-// 4. Search students by SGPA (Linear Search)
+
 void searchSGPA(Student s[], int n, float key)
 {
     bool found = false;
@@ -114,7 +113,7 @@ void searchSGPA(Student s[], int n, float key)
     }
 }
 
-// 5. Non-recursive Binary Search by Name
+
 void binarySearchName(Student s[], int n, string key)
 {
     int low = 0, high = n - 1;
@@ -155,7 +154,7 @@ void binarySearchName(Student s[], int n, string key)
     }
 }
 
-// Main Function
+
 int main()
 {
     Student s[N] = {
@@ -235,7 +234,6 @@ int main()
             {
                 string name;
 
-                // Sort before applying binary search
                 insertionSort(s, N);
 
                 cout << "Enter exact student name: ";
