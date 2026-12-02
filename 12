@@ -3,7 +3,6 @@
 #include <string>
 using namespace std;
 
-// Structure of a node
 struct Node
 {
     string photo;
@@ -11,7 +10,6 @@ struct Node
     Node* prev;
 };
 
-// Photo Gallery Class
 class PhotoGallery
 {
     Node* head;
@@ -19,14 +17,12 @@ class PhotoGallery
 
 public:
 
-    // Constructor
     PhotoGallery()
     {
         head = NULL;
         current = NULL;
     }
 
-    // Add a new photo
     void addPhoto(string name)
     {
         Node* newNode = new Node();
@@ -54,7 +50,6 @@ public:
         cout << "Photo added successfully!\n";
     }
 
-    // Display current photo
     void showCurrent()
     {
         if (current == NULL)
@@ -68,7 +63,6 @@ public:
         }
     }
 
-    // Move to next photo
     void nextPhoto()
     {
         if (current == NULL)
@@ -82,7 +76,6 @@ public:
         }
     }
 
-    // Move to previous photo
     void previousPhoto()
     {
         if (current == NULL)
@@ -96,7 +89,6 @@ public:
         }
     }
 
-    // Display all photos
     void displayAll()
     {
         if (head == NULL)
@@ -118,7 +110,6 @@ public:
     }
 };
 
-// Main Function
 int main()
 {
     PhotoGallery gallery;
